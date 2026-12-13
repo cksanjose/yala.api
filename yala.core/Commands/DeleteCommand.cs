@@ -4,6 +4,6 @@ namespace yala.core.Commands
 {
     public class DeleteCommand : IRequest<bool>
     {
-        public string Isbn { get; set; } = string.Empty;
+        public Guid Id { get; set; }
     }
 }

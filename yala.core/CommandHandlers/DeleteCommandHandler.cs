@@ -18,10 +18,10 @@ namespace yala.core.CommandHandlers
         public async Task<bool> Handle(DeleteCommand request, CancellationToken cancellationToken)
         {
             Guard.Against.Null(request, nameof(request));
-            Guard.Against.NullOrEmpty(request.Isbn, nameof(request.Isbn));
+            Guard.Against.NullOrEmpty(request.Id, nameof(request.Id));
 
             var book = await _db.Books
-                .FirstOrDefaultAsync(b => b.Isbn == request.Isbn, cancellationToken);
+                .FirstOrDefaultAsync(b => b.Id == request.Id, cancellationToken);
 
             if (book is null)
             {

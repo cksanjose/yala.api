@@ -25,7 +25,7 @@ namespace yala.api.Endpoints
                 .WithDescription("Search the library.");
 
             app.MapPost(
-                    $"{Root}/book/{{isbn}}",
+                    $"{Root}/book/{{id}}",
                     async (IMediator mediator, CreateBookCommand command, CancellationToken cancellationToken) =>
                         Results.Created($"{Root}/books", await mediator.Send(command, cancellationToken)))
                 .WithTags(Group)
@@ -41,31 +41,31 @@ namespace yala.api.Endpoints
                 .WithDescription("Get all books.");
 
             app.MapGet(
-                    $"{Root}/book/{{isbn}}",
-                    async (IMediator mediator, string isbn, CancellationToken cancellationToken) =>
-                        await mediator.Send(new GetBookQuery { Isbn = isbn }, cancellationToken))
+                    $"{Root}/book/{{id}}",
+                    async (IMediator mediator, Guid id, CancellationToken cancellationToken) =>
+                        await mediator.Send(new GetBookQuery { Id = id }, cancellationToken))
                 .WithTags(Group)
                 .WithName("GetBook")
-                .WithDescription("Get a book by its ISBN.");
+                .WithDescription("Get a book by its ID.");
 
             app.MapDelete(
-                    $"{Root}/book/{{isbn}}",
-                    async (IMediator mediator, string isbn, CancellationToken cancellationToken) =>
-                        await mediator.Send(new DeleteCommand { Isbn = isbn }, cancellationToken))
+                    $"{Root}/book/{{id}}",
+                    async (IMediator mediator, Guid id, CancellationToken cancellationToken) =>
+                        await mediator.Send(new DeleteCommand { Id = id }, cancellationToken))
                 .WithTags(Group)
                 .WithName("DeleteBook")
-                .WithDescription("Delete a book by its ISBN.");
+                .WithDescription("Delete a book by its ID.");
 
             app.MapPut(
-                    $"{Root}/book/{{isbn}}",
-                    async (IMediator mediator, string isbn, UpdateBookCommand command, CancellationToken cancellationToken) =>
+                    $"{Root}/book/{{id}}",
+                    async (IMediator mediator, Guid id, UpdateBookCommand command, CancellationToken cancellationToken) =>
                     {
-                        command.Isbn = isbn;
+                        command.Id = id;
                         return Results.Ok(await mediator.Send(command, cancellationToken));
                     })
                 .WithTags(Group)
                 .WithName("UpdateBook")
-                .WithDescription("Update an existing book by its ISBN.");
+                .WithDescription("Update an existing book by its ID.");
 
             return app;
         }
