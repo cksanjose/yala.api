@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/tests/">
+    <Project Path="yala.api.tests/yala.api.tests.csproj" />
+    <Project Path="yala.core.tests/yala.core.tests.csproj" />
+  </Folder>
+  <Project Path="yala.api/yala.api.csproj" />
+  <Project Path="yala.core/yala.core.csproj" />
+</Solution>
