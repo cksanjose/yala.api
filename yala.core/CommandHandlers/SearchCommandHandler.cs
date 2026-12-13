@@ -1,3 +1,4 @@
+using Ardalis.GuardClauses;
 using MediatR;
 using yala.core.Commands;
 using yala.core.Models;
@@ -16,6 +17,9 @@ namespace yala.core.CommandHandlers
 
         public async Task<SearchResult> Handle(SearchCommand request, CancellationToken cancellationToken)
         {
+            Guard.Against.Null(request, nameof(request));
+            Guard.Against.NullOrEmpty(request.SearchText, nameof(request.SearchText));
+
             return await _openLibraryService.SearchAsync(request.SearchText, cancellationToken);
         }
     }

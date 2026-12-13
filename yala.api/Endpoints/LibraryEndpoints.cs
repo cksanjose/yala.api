@@ -24,21 +24,13 @@ namespace yala.api.Endpoints
                 .WithName("SearchLibrary")
                 .WithDescription("Search the library.");
 
-            app.MapGet(
-                    $"{Root}/authors",
-                    async (IMediator mediator, CancellationToken cancellationToken) =>
-                        await mediator.Send(new GetAuthorsQuery(), cancellationToken))
-                .WithTags(Group)
-                .WithName("GetAuthors")
-                .WithDescription("Get all authors.");
-
             app.MapPost(
-                    $"{Root}/authors",
-                    async (IMediator mediator, CreateAuthorCommand command, CancellationToken cancellationToken) =>
-                        Results.Created($"{Root}/authors", await mediator.Send(command, cancellationToken)))
+                    $"{Root}/book/{{isbn}}",
+                    async (IMediator mediator, CreateBookCommand command, CancellationToken cancellationToken) =>
+                        Results.Created($"{Root}/books", await mediator.Send(command, cancellationToken)))
                 .WithTags(Group)
-                .WithName("CreateAuthor")
-                .WithDescription("Create a new author.");
+                .WithName("CreateBook")
+                .WithDescription("Create a new book.");
 
             app.MapGet(
                     $"{Root}/books",
@@ -48,13 +40,32 @@ namespace yala.api.Endpoints
                 .WithName("GetBooks")
                 .WithDescription("Get all books.");
 
-            app.MapPost(
-                    $"{Root}/books",
-                    async (IMediator mediator, CreateBookCommand command, CancellationToken cancellationToken) =>
-                        Results.Created($"{Root}/books", await mediator.Send(command, cancellationToken)))
+            app.MapGet(
+                    $"{Root}/book/{{isbn}}",
+                    async (IMediator mediator, string isbn, CancellationToken cancellationToken) =>
+                        await mediator.Send(new GetBookQuery { Isbn = isbn }, cancellationToken))
                 .WithTags(Group)
-                .WithName("CreateBook")
-                .WithDescription("Create a new book.");
+                .WithName("GetBook")
+                .WithDescription("Get a book by its ISBN.");
+
+            app.MapDelete(
+                    $"{Root}/book/{{isbn}}",
+                    async (IMediator mediator, string isbn, CancellationToken cancellationToken) =>
+                        await mediator.Send(new DeleteCommand { Isbn = isbn }, cancellationToken))
+                .WithTags(Group)
+                .WithName("DeleteBook")
+                .WithDescription("Delete a book by its ISBN.");
+
+            app.MapPut(
+                    $"{Root}/book/{{isbn}}",
+                    async (IMediator mediator, string isbn, UpdateBookCommand command, CancellationToken cancellationToken) =>
+                    {
+                        command.Isbn = isbn;
+                        return Results.Ok(await mediator.Send(command, cancellationToken));
+                    })
+                .WithTags(Group)
+                .WithName("UpdateBook")
+                .WithDescription("Update an existing book by its ISBN.");
 
             return app;
         }

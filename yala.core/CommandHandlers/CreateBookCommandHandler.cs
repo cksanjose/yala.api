@@ -1,4 +1,6 @@
+using Ardalis.GuardClauses;
 using MediatR;
+using Microsoft.EntityFrameworkCore;
 using yala.core.Commands;
 using yala.core.Data;
 using yala.core.Models;
@@ -16,17 +18,18 @@ namespace yala.core.CommandHandlers
 
         public async Task<Book> Handle(CreateBookCommand request, CancellationToken cancellationToken)
         {
-            var book = new Book
-            {
-                Title = request.Title,
-                Isbn = request.Isbn,
-                PublicationYear = request.PublicationYear,
-                CoverUrl = request.CoverUrl,
-                Genre = request.Genre,
-                Price = request.Price,
-                Stock = request.Stock,
-                AuthorId = request.AuthorId
-            };
+            Guard.Against.Null(request, nameof(request));
+            Guard.Against.NullOrEmpty(request.Isbn, nameof(request.Isbn));
+
+            var book = await _db.Books
+                .FirstOrDefaultAsync(b => b.Isbn == request.Isbn, cancellationToken) ?? throw new InvalidOperationException("Book not found");
+
+            book.Title = request.Title;
+            book.PublicationYear = request.PublicationYear;
+            book.CoverUrl = request.CoverUrl;
+            book.Price = request.Price;
+            book.Stock = request.Stock;
+            book.AuthorId = request.AuthorId;
 
             _db.Books.Add(book);
             await _db.SaveChangesAsync(cancellationToken);

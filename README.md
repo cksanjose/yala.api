@@ -35,9 +35,10 @@ dotnet ef migrations add <MigrationName> --project yala.core --startup-project y
 | Method | Endpoint | Description |
 |--------|----------|-------------|
 | POST | `/api/library/search/{query}` | Search the Open Library |
-| GET | `/api/library/authors` | Get all authors |
-| POST | `/api/library/authors` | Create a new author |
+| POST | `/api/library/books` | Get all books |
 | GET | `/api/library/books` | Get all books |
-| POST | `/api/library/books` | Create a new book |
+| GET | `/api/library/book/{isbn}` | Get a book by its ISBN |
+| PUT | `/api/library/book/{isbn}` | Update an existing book by its ISBN |
+| DELETE | `/api/library/book/{isbn}` | Delete a book by its ISBN |
 
 Swagger UI is available at `https://localhost:7025/swagger/index.html` when running in Development mode.
