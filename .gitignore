@@ -15,3 +15,6 @@ obj/
 
 ## SQLite database
 *.db
+
+## Serilog logs
+Logs/

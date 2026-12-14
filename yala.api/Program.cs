@@ -1,8 +1,13 @@
+using Serilog;
 using yala.api.Endpoints;
 using yala.api.Extensions;
+using yala.api.Middleware;
 using yala.core.Services;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Host.UseSerilog((context, configuration) =>
+    configuration.ReadFrom.Configuration(context.Configuration));
 
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
@@ -25,6 +30,7 @@ app.UseSwaggerUI(options =>
 {
     options.SwaggerEndpoint("/openapi/v1.json", "yala API");
 });
+app.UseMiddleware<RequestContextMiddleware>();
 app.UseHttpsRedirection();
 app.UseCors();
 

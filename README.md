@@ -42,3 +42,19 @@ dotnet ef migrations add <MigrationName> --project yala.core --startup-project y
 | DELETE | `/api/library/book/{id}` | Delete a book by its ID |
 
 Swagger UI is available at `https://localhost:7025/swagger/index.html` when running in Development mode.
+
+# Logging
+This project uses [Serilog](https://serilog.net/) for structured logging with Console and rolling File sinks.
+
+**Sinks:**
+- **Console** — logs to stdout with structured properties
+- **File** — writes to `Logs/log-YYYYMMDD.txt` with daily rolling
+
+**Correlation & Request IDs:**
+Every HTTP request is enriched with `CorrelationId` and `RequestId` via middleware. These appear automatically on all log entries within a request scope.
+
+- `CorrelationId` is read from the `X-Correlation-Id` request header. If absent, a new GUID is generated. The value is echoed back in the response header.
+- `RequestId` is the ASP.NET Core `HttpContext.TraceIdentifier`.
+
+**Configuration:**
+Serilog is configured in `appsettings.json` under the `Serilog` section. The Development environment overrides the minimum level to `Debug` in `appsettings.Development.json`.
