@@ -13,7 +13,11 @@ builder.Host.UseSerilog((context, configuration) =>
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
-builder.Services.AddCors();
+// Lets the yala.web.ui front end (another origin) call this API from the browser.
+var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [];
+builder.Services.AddCors(options =>
+    options.AddDefaultPolicy(policy =>
+        policy.WithOrigins(allowedOrigins).AllowAnyHeader().AllowAnyMethod()));
 builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblyContaining<IOpenLibraryService>());
 
 builder.Services.AddRequiredServices(builder.Configuration);
