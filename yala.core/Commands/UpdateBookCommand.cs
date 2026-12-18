@@ -6,6 +6,7 @@ namespace yala.core.Commands
     public class UpdateBookCommand : IRequest<Book?>
     {
         public Guid Id { get; set; }
+        public int CoverId { get; set; }
         public string Isbn { get; set; } = string.Empty;
         public string Title { get; set; } = string.Empty;
         public int PublicationYear { get; set; }

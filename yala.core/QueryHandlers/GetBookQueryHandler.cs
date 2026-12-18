@@ -20,7 +20,7 @@ namespace yala.core.QueryHandlers
             return await _db.Books
                 .Include(b => b.Author)
                 .Include(b => b.Genre)
-                .FirstOrDefaultAsync(b => b.Id == request.Id, cancellationToken);
+                .FirstOrDefaultAsync(b => b.CoverId == request.CoverId, cancellationToken);
         }
     }
 }

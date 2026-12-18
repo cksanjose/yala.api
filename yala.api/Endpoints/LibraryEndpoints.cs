@@ -26,8 +26,12 @@ namespace yala.api.Endpoints
 
             app.MapPost(
                     $"{Root}/book/{{id}}",
-                    async (IMediator mediator, CreateBookCommand command, CancellationToken cancellationToken) =>
-                        Results.Created($"{Root}/books", await mediator.Send(command, cancellationToken)))
+                    async (IMediator mediator, int id, CreateBookCommand command, CancellationToken cancellationToken) =>
+                    {
+                        command.CoverId = id;
+                        var book = await mediator.Send(command, cancellationToken);
+                        return Results.Created($"{Root}/book/{book.Id}", book);
+                    })
                 .WithTags(Group)
                 .WithName("CreateBook")
                 .WithDescription("Create a new book.");
@@ -42,25 +46,25 @@ namespace yala.api.Endpoints
 
             app.MapGet(
                     $"{Root}/book/{{id}}",
-                    async (IMediator mediator, Guid id, CancellationToken cancellationToken) =>
-                        await mediator.Send(new GetBookQuery { Id = id }, cancellationToken))
+                    async (IMediator mediator, int id, CancellationToken cancellationToken) =>
+                        await mediator.Send(new GetBookQuery { CoverId = id }, cancellationToken))
                 .WithTags(Group)
                 .WithName("GetBook")
                 .WithDescription("Get a book by its ID.");
 
             app.MapDelete(
                     $"{Root}/book/{{id}}",
-                    async (IMediator mediator, Guid id, CancellationToken cancellationToken) =>
-                        await mediator.Send(new DeleteCommand { Id = id }, cancellationToken))
+                    async (IMediator mediator, int id, CancellationToken cancellationToken) =>
+                        await mediator.Send(new DeleteCommand { CoverId = id }, cancellationToken))
                 .WithTags(Group)
                 .WithName("DeleteBook")
                 .WithDescription("Delete a book by its ID.");
 
             app.MapPut(
                     $"{Root}/book/{{id}}",
-                    async (IMediator mediator, Guid id, UpdateBookCommand command, CancellationToken cancellationToken) =>
+                    async (IMediator mediator, int id, UpdateBookCommand command, CancellationToken cancellationToken) =>
                     {
-                        command.Id = id;
+                        command.CoverId = id;
                         return Results.Ok(await mediator.Send(command, cancellationToken));
                     })
                 .WithTags(Group)

@@ -18,3 +18,5 @@ obj/
 
 ## Serilog logs
 Logs/
+/yala.api/library.db-shm
+/yala.api/library.db-wal

@@ -41,6 +41,9 @@ namespace yala.core.Data.Migrations
                     b.Property<int>("AuthorId")
                         .HasColumnType("INTEGER");
 
+                    b.Property<int>("CoverId")
+                        .HasColumnType("INTEGER");
+
                     b.Property<string>("CoverUrl")
                         .HasMaxLength(2000)
                         .HasColumnType("TEXT");

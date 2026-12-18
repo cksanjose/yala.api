@@ -5,6 +5,6 @@ namespace yala.core.Queries
 {
     public class GetBookQuery : IRequest<Book?>
     {
-        public Guid Id { get; set; }
+        public int CoverId { get; set; }
     }
 }
